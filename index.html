@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoGest El Salvador – Gestión de Residuos Empresariales</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde-oscuro: #1E5631;
+    --verde-medio: #2D7A47;
+    --verde-menta: #A3E4A2;
+    --verde-claro: #D6F5D6;
+    --verde-muy-claro: #F0FAF0;
+    --blanco: #FFFFFF;
+    --gris-suave: #F4F6F4;
+    --gris-texto: #5A6A5A;
+    --gris-borde: #D4E2D4;
+    --negro-suave: #1A2A1A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--blanco);
+    color: var(--negro-suave);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* === FONDO PATRÓN HOJAS === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(163,228,162,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(30,86,49,0.07) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231E5631' fill-opacity='0.035'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gris-borde);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--verde-oscuro);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--verde-menta);
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--verde-oscuro);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--verde-medio); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gris-texto);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--verde-oscuro); }
+
+  .nav-cta {
+    background: var(--verde-oscuro);
+    color: var(--blanco) !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--verde-medio) !important; color: var(--blanco) !important; }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 2rem 5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    top: -80px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(163,228,162,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-bg-shape2 {
+    position: absolute;
+    bottom: -60px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(30,86,49,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(30,86,49,0.2);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge i { font-size: 12px; }
+
+  .hero-titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--negro-suave);
+    letter-spacing: -1px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-titulo .highlight {
+    color: var(--verde-oscuro);
+    position: relative;
+  }
+
+  .hero-titulo .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 6px;
+    background: var(--verde-menta);
+    z-index: -1;
+    border-radius: 3px;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gris-texto);
+    margin-bottom: 2.2rem;
+    font-weight: 300;
+    max-width: 440px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(30,86,49,0.3);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary:hover {
+    background: var(--verde-medio);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(30,86,49,0.35);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--verde-oscuro);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    border: 1.5px solid var(--verde-oscuro);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-secondary:hover {
+    background: var(--verde-muy-claro);
+    transform: translateY(-2px);
+  }
+
+  /* Ilustración Hero */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-card-main {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1.5px solid var(--gris-borde);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    max-width: 340px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--gris-suave);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--gris-texto);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-bar-wrap {
+    background: var(--gris-suave);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gris-texto);
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    height: 7px;
+    background: var(--gris-borde);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--verde-oscuro);
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+
+  .hero-card-float {
+    position: absolute;
+    bottom: -20px; right: -30px;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(30,86,49,0.35);
+    z-index: 3;
+  }
+
+  .hero-card-float i { margin-right: 6px; }
+
+  /* === SECCIONES === */
+  section { position: relative; z-index: 1; }
+
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--negro-suave);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.8rem;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--gris-texto);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* === CÓMO FUNCIONA === */
+  .como-funciona { background: var(--gris-suave); }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .pasos::before {
+    content: '';
+    position: absolute;
+    top: 48px; left: calc(16.66% + 60px); right: calc(16.66% + 60px);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--verde-menta) 0, var(--verde-menta) 8px, transparent 8px, transparent 16px);
+  }
+
+  .paso-card {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1.5px solid var(--gris-borde);
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .paso-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .paso-num {
+    width: 52px; height: 52px;
+    background: var(--verde-oscuro);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    color: var(--verde-menta);
+    font-size: 1.3rem;
+  }
+
+  .paso-titulo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--negro-suave);
+    margin-bottom: 0.6rem;
+  }
+
+  .paso-texto {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .paso-num-badge {
+    position: absolute;
+    top: -12px; right: 1.5rem;
+    background: var(--verde-menta);
+    color: var(--verde-oscuro);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* === BENEFICIOS === */
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .beneficio-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--gris-borde);
+    transition: all 0.25s;
+  }
+
+  .beneficio-item:hover {
+    border-color: var(--verde-menta);
+    box-shadow: 0 4px 20px rgba(30,86,49,0.08);
+    transform: translateY(-2px);
+  }
+
+  .beneficio-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--verde-claro);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--verde-oscuro);
+    font-size: 1.2rem;
+  }
+
+  .beneficio-titulo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--negro-suave);
+    margin-bottom: 4px;
+  }
+
+  .beneficio-texto {
+    font-size: 0.88rem;
+    color: var(--gris-texto);
+    font-weight: 300;
+  }
+
+  /* === FORMULARIO === */
+  .formulario-section { background: var(--verde-oscuro); }
+  .formulario-section .section-titulo { color: var(--blanco); }
+  .formulario-section .section-label { color: var(--verde-menta); }
+  .formulario-section .section-sub { color: rgba(255,255,255,0.65); }
+
+  .form-card {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gris-texto);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .form-group label i { color: var(--verde-medio); font-size: 12px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--negro-suave);
+    background: var(--blanco);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A6A5A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--verde-oscuro);
+    box-shadow: 0 0 0 3px rgba(30,86,49,0.1);
+  }
+
+  .form-group input.error,
+  .form-group select.error,
+  .form-group textarea.error {
+    border-color: #e05252;
+    box-shadow: 0 0 0 3px rgba(224,82,82,0.1);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #b0bdb0; }
+
+  .btn-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 15px;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(30,86,49,0.3);
+  }
+
+  .btn-enviar:hover {
+    background: var(--verde-medio);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(30,86,49,0.4);
+  }
+
+  /* === MODAL === */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-icono {
+    width: 72px; height: 72px;
+    background: var(--verde-claro);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: var(--verde-oscuro);
+  }
+
+  .modal-titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--negro-suave);
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-texto {
+    font-size: 0.95rem;
+    color: var(--gris-texto);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 1.8rem;
+  }
+
+  .modal-cerrar {
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .modal-cerrar:hover { background: var(--verde-medio); }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--negro-suave);
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-logo .logo-text { color: var(--blanco); }
+  .footer-logo .logo-text span { color: var(--verde-menta); }
+
+  .footer-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .footer-contacto a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .footer-contacto a:hover { color: var(--verde-menta); }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    width: 100%;
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 1rem;
+  }
+
+  /* === RESPONSIVO === */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero-visual { display: none; }
+
+    .pasos {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .pasos::before { display: none; }
+
+    .beneficios-grid { grid-template-columns: 1fr; }
+
+    .form-grid { grid-template-columns: 1fr; }
+
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-titulo { font-size: 2rem; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+    .form-card { padding: 1.5rem; }
+  }
+
+  /* === ANIMACIONES ENTRADA === */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+      <span class="logo-text">Eco<span>Gest</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#solicitud" class="nav-cta">Solicitar recolección</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape2"></div>
+  <div class="hero-inner">
+    <div class="hero-contenido">
+      <div class="hero-badge">
+        <i class="fa-solid fa-recycle"></i>
+        Gestión de residuos empresariales – El Salvador
+      </div>
+      <h1 class="hero-titulo">
+        Tu basura empresarial,<br>
+        <span class="highlight">recogida con</span><br>
+        responsabilidad
+      </h1>
+      <p class="hero-sub">
+        Solicita recolección en un clic. Adiós a los ríos y bosques contaminados. Nosotros nos encargamos del resto.
+      </p>
+      <div class="hero-btns">
+        <a href="#solicitud" class="btn-primary">
+          <i class="fa-solid fa-truck-fast"></i>
+          Pedir recolección ahora
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          <i class="fa-solid fa-circle-play"></i>
+          Cómo funciona
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-num">240+</span>
+            <span class="stat-label">Empresas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">18t</span>
+            <span class="stat-label">Recicladas / mes</span>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Plástico recuperado</span><span>78%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:78%"></div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Papel / Cartón</span><span>64%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:64%"></div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Electrónicos</span><span>45%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:45%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-float">
+        <i class="fa-solid fa-check-circle"></i> Comprobante digital entregado
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="como-funciona" id="como-funciona">
+  <div class="section-wrap">
+    <div class="fade-up">
+      <p class="section-label">El proceso</p>
+      <h2 class="section-titulo">3 pasos simples para deshacerse<br>de sus residuos correctamente</h2>
+      <p class="section-sub">Sin trámites complicados, sin excusas para contaminar. Solo eficiencia y responsabilidad.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso-card fade-up">
+        <span class="paso-num-badge">01</span>
+        <div class="paso-num"><i class="fa-solid fa-file-pen"></i></div>
+        <div class="paso-titulo">Describe tus residuos</div>
+        <p class="paso-texto">Ingresa al formulario y detalla el tipo de residuo, la cantidad aproximada y la dirección de recogida. Sin papeleos, 100% en línea.</p>
+      </div>
+      <div class="paso-card fade-up">
+        <span class="paso-num-badge">02</span>
+        <div class="paso-num"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="paso-titulo">Confirmamos horario</div>
+        <p class="paso-texto">Un asesor de EcoGest revisa tu solicitud y asigna un recolector. Recibirás confirmación del horario en menos de 24 horas.</p>
+      </div>
+      <div class="paso-card fade-up">
+        <span class="paso-num-badge">03</span>
+        <div class="paso-num"><i class="fa-solid fa-file-circle-check"></i></div>
+        <div class="paso-titulo">Recolectamos y certificamos</div>
+        <p class="paso-texto">Pasamos a recoger los residuos y te entregamos un comprobante digital de disposición responsable. Tu empresa queda cubierta legalmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios">
+  <div class="section-wrap">
+    <div class="fade-up">
+      <p class="section-label">Por qué elegirnos</p>
+      <h2 class="section-titulo">Beneficios reales para<br>tu empresa</h2>
+      <p class="section-sub">Más que un servicio de recolección, somos tu aliado de cumplimiento ambiental.</p>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-item fade-up">
+        <div class="beneficio-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <div class="beneficio-titulo">Evita multas ambientales</div>
+          <p class="beneficio-texto">Cumple con la legislación salvadoreña de gestión de residuos y evita sanciones costosas que pueden afectar la operación de tu empresa.</p>
+        </div>
+      </div>
+      <div class="beneficio-item fade-up">
+        <div class="beneficio-icon"><i class="fa-solid fa-award"></i></div>
+        <div>
+          <div class="beneficio-titulo">Mejora tu imagen corporativa</div>
+          <p class="beneficio-texto">Los clientes y socios valoran las empresas responsables con el medio ambiente. Demuestra tu compromiso con prácticas sostenibles.</p>
+        </div>
+      </div>
+      <div class="beneficio-item fade-up">
+        <div class="beneficio-icon"><i class="fa-solid fa-droplet-slash"></i></div>
+        <div>
+          <div class="beneficio-titulo">Sin excusas para contaminar</div>
+          <p class="beneficio-texto">Acceso fácil y rápido al servicio. Ya no hay razón para tirar residuos en ríos, bosques o terrenos baldíos. El servicio llega a ti.</p>
+        </div>
+      </div>
+      <div class="beneficio-item fade-up">
+        <div class="beneficio-icon"><i class="fa-solid fa-file-invoice"></i></div>
+        <div>
+          <div class="beneficio-titulo">Comprobante legal de disposición</div>
+          <p class="beneficio-texto">Recibe documentación digital verificable de cada recolección. Válida para auditorías, reportes de sostenibilidad y procesos legales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="formulario-section" id="solicitud">
+  <div class="section-wrap">
+    <div class="fade-up">
+      <p class="section-label">Solicitar recolección</p>
+      <h2 class="section-titulo">¿Listo para gestionar tus<br>residuos correctamente?</h2>
+      <p class="section-sub">Completa el formulario y un asesor se pondrá en contacto contigo en menos de 24 horas.</p>
+    </div>
+
+    <div class="form-card fade-up">
+      <form id="form-solicitud" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="empresa"><i class="fa-solid fa-building"></i> Nombre de la empresa *</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Ej. Industrias del Sur S.A.">
+          </div>
+
+          <div class="form-group">
+            <label for="correo"><i class="fa-solid fa-envelope"></i> Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" placeholder="contacto@empresa.com">
+          </div>
+
+          <div class="form-group">
+            <label for="telefono"><i class="fa-solid fa-phone"></i> Teléfono *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+503 7000-0000">
+          </div>
+
+          <div class="form-group">
+            <label for="tipo-residuo"><i class="fa-solid fa-recycle"></i> Tipo de residuo *</label>
+            <select id="tipo-residuo" name="tipo-residuo">
+              <option value="">— Selecciona el tipo —</option>
+              <option value="plastico">Plástico</option>
+              <option value="papel">Papel / Cartón</option>
+              <option value="electronicos">Residuos electrónicos</option>
+              <option value="organicos">Orgánicos</option>
+              <option value="mixto">Mixto (varios tipos)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cantidad"><i class="fa-solid fa-weight-scale"></i> Cantidad aproximada *</label>
+            <select id="cantidad" name="cantidad">
+              <option value="">— Selecciona la cantidad —</option>
+              <option value="pequeña">Pequeña (hasta 50 kg)</option>
+              <option value="mediana">Mediana (50–200 kg)</option>
+              <option value="grande">Grande (200 kg – 1 tonelada)</option>
+              <option value="muy-grande">Muy grande (más de 1 tonelada)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha"><i class="fa-solid fa-calendar"></i> Fecha preferida *</label>
+            <input type="date" id="fecha" name="fecha">
+          </div>
+
+          <div class="form-group full">
+            <label for="direccion"><i class="fa-solid fa-location-dot"></i> Dirección o punto de recogida *</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Ej. Col. Escalón, 5a Calle Pte. #123, San Salvador">
+          </div>
+
+          <div class="form-group full">
+            <label for="notas"><i class="fa-solid fa-pen-to-square"></i> Notas adicionales (opcional)</label>
+            <textarea id="notas" name="notas" placeholder="Acceso al local, instrucciones especiales, tipo exacto de residuos..."></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-enviar">
+          <i class="fa-solid fa-paper-plane"></i>
+          Enviar solicitud
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <a href="#" class="logo">
+        <div class="logo-icon" style="background:rgba(163,228,162,0.15); color: var(--verde-menta);">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <span class="logo-text">Eco<span>Gest</span></span>
+      </a>
+      <p style="font-size:13px; margin-top:8px; color:rgba(255,255,255,0.4);">El Salvador</p>
+    </div>
+
+    <div class="footer-contacto">
+      <a href="mailto:ecogest@empresa.sv">
+        <i class="fa-solid fa-envelope"></i> ecogest@empresa.sv
+      </a>
+      <a href="tel:+50377771234">
+        <i class="fa-solid fa-phone"></i> +503 7777-1234
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2026 EcoGest El Salvador. Todos los derechos reservados. Gestión responsable de residuos empresariales.
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icono">✅</div>
+    <h2 class="modal-titulo">¡Solicitud recibida!</h2>
+    <p class="modal-texto">
+      Un asesor de EcoGest se contactará con tu empresa en <strong>menos de 24 horas</strong> para confirmar el horario de recolección y los detalles del servicio.
+    </p>
+    <button class="modal-cerrar" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
+<script>
+  // Validación y envío del formulario
+  const form = document.getElementById('form-solicitud');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const campos = ['empresa', 'correo', 'telefono', 'tipo-residuo', 'cantidad', 'fecha', 'direccion'];
+    let valido = true;
+
+    campos.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('error');
+      if (!el.value.trim()) {
+        el.classList.add('error');
+        valido = false;
+      }
+    });
+
+    const correo = document.getElementById('correo');
+    if (correo.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value)) {
+      correo.classList.add('error');
+      valido = false;
+    }
+
+    if (valido) {
+      document.getElementById('modal').classList.add('active');
+      form.reset();
+    }
+  });
+
+  function cerrarModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) cerrarModal();
+  });
+
+  // Animaciones de entrada con Intersection Observer
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Quitar error al escribir
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('error'));
+  });
+</script>
+</body>
+</html>
